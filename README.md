@@ -4,7 +4,7 @@
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh) skill that lets the agent generate and edit AI media — image, video, audio, 3D — through the [WaveSpeed](https://wavespeed.ai) platform, using the open-source [`@wavespeed/cli`](https://github.com/WaveSpeedAI/wavespeed-cli).
 
-For images and videos the skill uses the CLI's shortcuts (`wavespeed generate|edit|extend`, defaults Seedream 5 Pro and Seedance 2.5), and the WaveSpeed MCP tools when they are connected. Every other model on the platform is one `wavespeed run <model-id>` call: the skill teaches the agent to browse the live catalog, read any model's input schema, and execute it — including uploading local files with the `@path` marker.
+For images and videos the skill uses the CLI's shortcuts (`wavespeed generate|edit|extend`, defaults Seedream 5.5 and HappyWan), and the WaveSpeed MCP tools when they are connected. Every other model on the platform is one `wavespeed run <model-id>` call: the skill teaches the agent to browse the live catalog, read any model's input schema, and execute it — including uploading local files with the `@path` marker.
 
 ## Requirements
 
@@ -48,13 +48,13 @@ Packaged plugins with the same skill and MCP server: [Claude Code](https://githu
 ## What the agent can do with it
 
 ```bash
-# text → image (default model: Seedream 5 Pro)
+# text → image (default model: Seedream 5.5)
 wavespeed generate image "a cyberpunk skyline at golden hour" --json
 
 # edit a local image (uploaded automatically via @path)
 wavespeed edit image "replace the background with a sunlit kitchen" --image @./input.jpg --json
 
-# image → video (default model: Seedance 2.5); price it first, nothing is submitted
+# image → video (default model: HappyWan); price it first, nothing is submitted
 wavespeed generate video "subtle parallax" --first-frame @./hero.jpg --estimate --json
 
 # any other model on the platform
